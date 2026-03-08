@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Snake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <main class="app">
+    <header class="topbar glass">
+      <p class="label">Arcade Mode</p>
+      <h1 id="gameTitle">Neon Snake</h1>
+    </header>
+
+    <section class="layout">
+      <section class="board-shell glass" id="boardShell">
+        <canvas id="board" width="480" height="480" aria-label="Snake game board"></canvas>
+        <div id="overlay" class="overlay hidden" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="side-panel glass">
+        <div class="stats">
+          <article class="stat-card">
+            <p class="label">Score</p>
+            <p class="value" id="score">0</p>
+          </article>
+          <article class="stat-card">
+            <p class="label">Best</p>
+            <p class="value" id="best">0</p>
+          </article>
+          <article class="stat-card">
+            <p class="label">Status</p>
+            <p class="value value-small" id="status">Running</p>
+          </article>
+        </div>
+
+        <section class="controls">
+          <button class="glass" id="pauseBtn" type="button">Pause</button>
+          <button class="glass" id="restartBtn" type="button">Restart</button>
+        </section>
+
+        <section class="dpad" aria-label="Direction controls">
+          <button class="glass" data-dir="up" aria-label="Up">U</button>
+          <div class="dpad-mid">
+            <button class="glass" data-dir="left" aria-label="Left">L</button>
+            <button class="glass" data-dir="down" aria-label="Down">D</button>
+            <button class="glass" data-dir="right" aria-label="Right">R</button>
+          </div>
+        </section>
+
+        <p class="help">Arrow keys / WASD to move, Space to pause, Enter to restart.</p>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="./snake-game.js"></script>
+</body>
+</html>
